@@ -85,7 +85,8 @@
 
 ## Verifica fatta
 
-- Compilazione senza warning in C90 e C99 (`-Wall -Wextra -pedantic`). In C++ i file della libreria non danno warning; `main.c` ne dà 2, innocui, perché passa stringhe letterali (`"prodotti.txt"`) a parametri `char*`.
+- Compilazione senza warning in C90, C99 e C++ (`-Wall -Wextra -pedantic`).
+  - `leggiLista`, `leggiListaInOrdine` e `leggiVettore` prendono il nome del file come `const char*`, così `leggiLista("prodotti.txt")` non dà warning nemmeno in C++.
 - Esecuzione con AddressSanitizer: nessun errore di memoria.
 - 3000 vettori casuali con molti valori ripetuti: i 5 algoritmi (versioni `element` e `int`) danno lo stesso risultato di `qsort`.
 - `readField` provata su file con `;` (stringa con spazi in mezzo alla riga, ultima riga senza a-capo) e con `@` (stringa a inizio riga).

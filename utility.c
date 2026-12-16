@@ -1,7 +1,7 @@
 #include "utility.h"
 
 /* ======================= FILE ======================= */
-list leggiLista(char* fileName) {
+list leggiLista(const char* fileName) {
     list l = emptylist();
     element e;
     FILE* fp = fopen(fileName, "r");
@@ -15,13 +15,13 @@ list leggiLista(char* fileName) {
     return l;
 }
 
-list leggiListaInOrdine(char* fileName) {
+list leggiListaInOrdine(const char* fileName) {
     list l = leggiLista(fileName), r = reverse(l);
     freelist(l);
     return r;
 }
 
-element* leggiVettore(char* fileName, int* dim) {
+element* leggiVettore(const char* fileName, int* dim) {
     element* v = NULL;
     element e;
     int i = 0;

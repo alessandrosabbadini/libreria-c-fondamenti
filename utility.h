@@ -11,11 +11,11 @@
 
 /* ---------- LETTURA DA FILE (in 34 prove su 36) ---------- */
 /* File -> lista (cons in testa: ordine INVERSO rispetto al file) */
-list     leggiLista(char* fileName);
+list     leggiLista(const char* fileName);
 /* File -> lista nello stesso ordine del file */
-list     leggiListaInOrdine(char* fileName);
+list     leggiListaInOrdine(const char* fileName);
 /* File -> vettore dinamico: conta, rewind, malloc, rilegge (in 30 prove su 36) */
-element* leggiVettore(char* fileName, int* dim);
+element* leggiVettore(const char* fileName, int* dim);
 
 /* Come readField (element.h) ma con limite di lunghezza maxLen.
  * Legge caratteri fino a sep (o '\n' o EOF), li mette in buffer con '\0'.

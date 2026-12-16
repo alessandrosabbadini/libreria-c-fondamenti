@@ -1,0 +1,9 @@
+# eseguibili e file di compilazione
+main
+*.o
+*.out
+*.exe
+*.dSYM/
+
+# macOS
+.DS_Store

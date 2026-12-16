@@ -1,0 +1,13 @@
+11 Smartphone_Eco E 299.99 15
+12 LaptopPro14 E 1199.00 8
+21 FrullatoreMax C 89.50 25
+22 AspirapolvereJet C 149.90 10
+13 Tablet E 299.99 15
+14 GPS-Receiver E 299.99 5
+31 BiciclettaCity S 349.00 12
+32 TapisRoulantFit S 599.00 5
+35 CuffieWireless E 79.90 40
+36 Monitor27 E 189.00 20
+37 Monitor35 E 189.00 7
+41 SetPentole C 129.00 30
+42 LampadaLED C 24.90 60

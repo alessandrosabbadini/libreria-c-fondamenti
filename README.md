@@ -7,8 +7,10 @@
 | `element.h` / `element.c` | **L'unico da adattare all'esame:** la struct, `compare`, `isEqual`, `leggiElemento`, `printElement`. Contiene anche **`readField`**, la funzione del professore per i campi con separatore (`;`, `@`), con l'esempio completo nei commenti |
 | `list.h` / `list.c` | ADT lista del corso (primitive identiche a quelle di `list.h`) più `member`, `length`, `append`, `reverse`, `copy`, `insord`, `insord_p`, `deleteElem`, `insertCoda`, `cercaLista`, `listToArray`, `arrayToList` |
 | `ordinamento.h` / `ordinamento.c` | I **5 algoritmi** delle slide (naive, bubble, insert, merge, quick), in versione generica (`element` + `compare`) e in versione `int`; più **`ordina(v, dim)`** (il "contenitore" delle soluzioni, usa mergeSort) e `ricercaBinaria` |
-| `utility.h` / `utility.c` | Le funzioni che ricorrono nelle soluzioni d'esame: lettura file → lista o vettore dinamico, `leggiCampo` (stringhe con spazi), `posMin`/`posMax`, `ricerca`, `senzaDuplicati`, `filtraVettore`/`filtraLista`/`contaSe`, `listaOrdinata`, funzioni sulle stringhe |
+| `utility.h` / `utility.c` | Le funzioni che ricorrono nelle soluzioni d'esame: lettura file → lista o vettore dinamico, `leggiCampo` (stringhe con spazi), `posMin`/`posMax`, `ricerca`, `senzaDuplicati`, `filtraVettore`/`filtraLista`/`contaSe`, `listaOrdinata`, funzioni sulle stringhe (`maiuscolo`/`minuscolo`, `contiene`, `contaCarattere`) |
 | `main.c` + `prodotti.txt` | Programma di prova con i dati dell'esame del 07/01/2026 |
+| `Libreria personale - stampa.pdf` | Tutto il codice impaginato, da stampare |
+| `Libreria personale - guida alle funzioni.pdf` | Per ogni funzione: cosa fa, cosa richiede da `element.c`, cosa restituisce, a cosa stare attenti |
 
 ## Cosa ricorre nelle soluzioni d'esame (36 prove di programmazione, 2020–2026)
 
@@ -76,11 +78,27 @@
   Se a lezione non avete visto i puntatori a funzione, copia il corpo e scrivi la condizione direttamente al posto di `cond(...)`.
 - `_CRT_SECURE_NO_WARNINGS` è già definito in `element.h`, quindi Visual Studio non dà warning su `fscanf`/`strcpy`.
   - Includi sempre prima i tuoi header (`#include "element.h"`), poi gli altri.
+- La libreria **non usa `<ctype.h>`**: `element.h` include solo `stdio.h`, `stdlib.h` e `string.h`.
+  - `maiuscolo`/`minuscolo` convertono a mano con `s[i] - 'a' + 'A'` (lo stesso trucco del professore nell'esercizio "codice segreto"). Cambiano solo le lettere a–z / A–Z: cifre, spazi, simboli e lettere accentate restano uguali.
+  - Nessuna delle 36 prove d'esame le richiede. Servono solo per confronti che non distinguono maiuscole e minuscole: converti due **copie** delle stringhe e poi usa `strcmp`.
+  - Se ti serve riconoscere un carattere senza `ctype` (es. contare le parole di un file): `c >= '0' && c <= '9'` al posto di `isdigit(c)`, `c == ' ' || c == '\n' || c == '\t'` al posto di `isspace(c)`.
 
 ## Verifica fatta
 
-- Compilazione senza warning in C90, C99 e C++ (`-Wall -Wextra -pedantic`).
+- Compilazione senza warning in C90 e C99 (`-Wall -Wextra -pedantic`). In C++ i file della libreria non danno warning; `main.c` ne dà 2, innocui, perché passa stringhe letterali (`"prodotti.txt"`) a parametri `char*`.
 - Esecuzione con AddressSanitizer: nessun errore di memoria.
 - 3000 vettori casuali con molti valori ripetuti: i 5 algoritmi (versioni `element` e `int`) danno lo stesso risultato di `qsort`.
 - `readField` provata su file con `;` (stringa con spazi in mezzo alla riga, ultima riga senza a-capo) e con `@` (stringa a inizio riga).
 - Testate anche `ricercaBinaria`, `insord`, `insord_p`, `deleteElem`, `senzaDuplicati`, `append`/`reverse`/`arrayToList` e `leggiCampo`.
+
+## Aggiornare il repository GitHub
+
+Il repository è privato: [alessandrosabbadini/libreria-c-fondamenti](https://github.com/alessandrosabbadini/libreria-c-fondamenti). Dopo una modifica, da questa cartella:
+
+```bash
+git add .
+git commit -m "descrizione della modifica"
+git push
+```
+
+L'eseguibile `main` e i file di compilazione sono esclusi da `.gitignore`.

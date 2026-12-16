@@ -142,12 +142,16 @@ list ordinaListaInLista(list l) {
 /* ======================= STRINGHE ======================= */
 void maiuscolo(char s[]) {
     int i;
-    for (i = 0; s[i] != '\0'; i++) s[i] = (char)toupper((unsigned char)s[i]);
+    for (i = 0; s[i] != '\0'; i++)
+        if (s[i] >= 'a' && s[i] <= 'z')
+            s[i] = s[i] - 'a' + 'A';   /* stessa distanza da 'a' e da 'A' */
 }
 
 void minuscolo(char s[]) {
     int i;
-    for (i = 0; s[i] != '\0'; i++) s[i] = (char)tolower((unsigned char)s[i]);
+    for (i = 0; s[i] != '\0'; i++)
+        if (s[i] >= 'A' && s[i] <= 'Z')
+            s[i] = s[i] - 'A' + 'a';
 }
 
 int contiene(char s[], char sub[]) {
